@@ -24,7 +24,9 @@ window.A2ZEE = {
 
   // Add as many as you like. category: prewedding | portraits | engagement | wedding
   // { category: "portraits", src: "assets/photos/01.jpg", alt: "Angela and Zoddah in the garden" }
-  gallery: [],
+  gallery: [
+    { category: "portraits", src: "assets/photos/portrait-01.jpg", alt: "Angela and Zoddah sharing a playful moment" }
+  ],
 
   // Path to a song you have the right to use, e.g. "assets/song.mp3".
   // The music button stays hidden until this is set.
