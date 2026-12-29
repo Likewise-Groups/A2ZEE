@@ -10,10 +10,35 @@
   $$('[data-story]').forEach((el) => { if (C.story[el.dataset.story]) el.textContent = C.story[el.dataset.story]; });
   $$('[data-photo]').forEach((el) => {
     const src = C.photos[el.dataset.photo];
-    if (src) el.replaceChildren(make('img', { src, alt: el.dataset.alt }));
+    if (Array.isArray(src)) slideshow(el, src);
+    else if (src) el.replaceChildren(make('img', { src, alt: el.dataset.alt }));
     else if ('optional' in el.dataset) el.remove();
   });
   for (let i = 1; i <= C.maxGuests; i++) $('#guests').add(new Option(i === 1 ? '1 Guest' : i + ' Guests', i));
+
+  function slideshow(el, list) {
+    const imgs = list.map((src) => make('img', { src, alt: el.dataset.alt }));
+    el.replaceChildren(...imgs);
+    if (imgs.length < 2) return;
+    el.classList.add('slides');
+    const dots = make('div', { className: 'dots' });
+    imgs.forEach((_, i) => {
+      const b = make('button', { type: 'button', ariaLabel: `Show portrait ${i + 1} of ${imgs.length}` });
+      b.addEventListener('click', () => { clearInterval(auto); show(i); });
+      dots.append(b);
+    });
+    el.after(dots);
+    let now = 0;
+    function show(i) {
+      now = i;
+      imgs.forEach((im, n) => { im.classList.toggle('on', n === i); im.ariaHidden = String(n !== i); });
+      Array.from(dots.children).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    }
+    show(0);
+    // Choosing a portrait stops the rotation; reduced-motion visitors use the dots only
+    const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0
+      : setInterval(() => show((now + 1) % imgs.length), 6000);
+  }
 
   // Menu
   const menu = $('#menu-btn'), nav = $('#nav');

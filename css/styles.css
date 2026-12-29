@@ -75,7 +75,11 @@ nav .nav-rsvp:hover{background:var(--gold-light);color:#271900}
 .photo{display:grid;place-content:center;gap:10px;aspect-ratio:3/4;text-align:center;overflow:hidden;border-radius:2px;background:var(--paper);color:var(--muted);font-size:12px}
 .photo b{font:600 30px/1 var(--title);letter-spacing:.12em;color:var(--burgundy)}
 .photo:has(img){display:block}.photo img{width:100%;height:100%;object-fit:cover}
-.portrait .photo{aspect-ratio:2/3}
+.portrait .photo{aspect-ratio:2/3;position:relative}
+.slides{background:var(--deep)}.slides img{position:absolute;inset:0;object-position:60% 50%;opacity:0;transition:opacity 1.2s ease-in-out}.slides img.on{opacity:1}
+.dots{display:flex;margin-bottom:-8px;justify-content:center}
+.dots button{width:36px;height:36px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.dots button::before{content:"";width:10px;height:10px;border:1px solid var(--gold-light);border-radius:50%;background:rgba(58,7,23,.6)}.dots [aria-pressed=true]::before{background:var(--gold-light)}
 .photo.wide{aspect-ratio:16/9}
 .dates{display:grid;background:var(--deep);border:1px solid var(--gold);border-radius:4px;margin-bottom:16px}
 .dates div{padding:14px 18px}.dates div+div{border-top:1px solid rgba(198,161,91,.4)}

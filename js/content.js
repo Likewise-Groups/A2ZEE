@@ -17,7 +17,8 @@ window.A2ZEE = {
   maxGuests: 4,
 
   // Paths to photos, e.g. "assets/photos/couple.jpg"
-  photos: { couple: "assets/photos/couple.jpg", met: "", proposal: "" },
+  // couple can list several: they fade from one to the next.
+  photos: { couple: ["assets/photos/couple.jpg", "assets/photos/couple-02.jpg"], met: "", proposal: "" },
 
   // Each chapter's words. "" keeps the "coming soon" line.
   story: { met: "", connection: "", journey: "", proposal: "" },
