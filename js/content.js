@@ -4,7 +4,7 @@ window.A2ZEE = {
   // Web address of the Google Apps Script in backend/Code.gs (see README.md).
   // Until this is filled in, RSVP and guestbook entries cannot be received,
   // and the forms say so instead of pretending to send.
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbwoSm3jlqSkpeu39lDI4RZko1HsPxbgtCA6dzyYSZ9pElrJa5xK9xjfLvtFhaeZ4jY/exec",
 
   engagement: {
     venue: "To be confirmed",
